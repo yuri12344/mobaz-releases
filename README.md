@@ -22,23 +22,93 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Undying: Soul Rip max units counted 11/13/15/17 -> 10/12/14/16.
 - Pit Lord: Dark Rift delay 5/4/3s -> 6/5/4s; Pit of Malice corpses 0 -> 5.
 - Bloodseeker: Rupture movement damage now properly blocks Blink Dagger, and Thirst no longer flickers low-HP targets out of vision.
-- Sentinel mega creeps: fixed mega waves getting stuck and stacking in base.
 - Queen of Pain and Dark Seer: casting Sonic Wave or Wall of Replica at the map edge no longer crashes Warcraft III.
 - Phase Boots: no longer suppresses Slardar and Faceless Void Bash.
 - Monkey King Bar and Sange & Yasha: now work properly together with critical strikes.
-- Bloodstone and charged items: selling pays the refund once instead of paying roughly double.
 - Linken's Sphere: no longer recharges after selling or dropping the last sphere.
-- Basic dispels: no longer remove positive buffs, skills or auras.
 - BKB: keeps spell immunity during Manta Style and Troll/Dragon Knight transformations without granting immunity to illusions.
 - Hold Position: no longer lets heroes walk off to chase targets.
 - Buyback: a failed resurrection refunds the gold and does not trigger cooldown.
 - Spectre and Centaur: Spectral Dagger and Stampede properly allow crossing cliffs.
 - Death Prophet and Lycan: Exorcism no longer loses spirits on long teleports, and Shapeshift releases speed lock when returning to human form.
-- Inventory and cooldowns: items on cooldown can be moved and dropped, and long cooldowns no longer delay shorter ones.
 - Tooltips: audited and fixed 240+ inaccurate 6.83d hero ability tooltips to match actual values.
 - Long matches: fixed timer and handle leaks.
 
-## New features
+## Balance
+
+### Heroes
+- Batrider: Flaming Lasso cast range 100 -> 175.
+- Bloodseeker: Blood Rite damage magical -> pure, delay 3s -> 2.6s.
+- Brewmaster: Primal Split duration 15/17/19s -> 17/19/21s.
+- Bristleback: tower and fountain damage count toward Bristleback reduction and Quill Spray triggers.
+- Broodmother: Insatiable Hunger adds a 20% PRD chance to bash for 1.0s (pierces BKB, 2.0s internal cooldown, 0 bonus damage, blocked by Break; does not stack with Skull Basher or Abyssal Blade passive while active, though you can still buy them and their passive resumes after the ult ends).
+- Clockwerk: Rocket Flare speed 1200 -> 1760.
+- Doom: `-skills on/off` controls whether Devour captures neutral abilities.
+- Earth Spirit: Stone Remnant replenish 30s -> 19.5s.
+- Enigma: Black Hole cooldown 200/190/180s -> 150s.
+- Invoker: Intelligence gain per level 2.5 -> 4.0.
+- Jakiro: attack range 400 -> 500, cast point 0.65s -> 0.25s, Ice Path range 1100 -> 1300.
+- Juggernaut: Healing Ward follows the hero automatically when summoned.
+- Kunkka: can equip Quelling Blade.
+- Legion Commander: Press the Attack can target spell-immune allies, including herself under BKB.
+- Lifestealer: Open Wounds cast range 200/300/400/500 -> 300/400/500/600.
+- Lion: Hex applies Break for its duration.
+- Morphling: Replicate illusion damage dealt 50% -> 80% (damage taken unchanged at 100%).
+- Oracle: False Promise cooldown 20s -> 30s.
+- Pit Lord: Firestorm deals 33% damage to structures; Atrophy Aura duration 30/35/40/45s -> 105s; Pit of Malice reveals 800 AoE and roots units if spell immunity ends inside.
+- Pugna: Life Drain can now be channeled on allied heroes to transfer life (with and without Aghanim's Scepter).
+- Sand King: Epicenter channel 2.0s -> 1.2s, pulse damage 110 -> 130 (780/1040/1300; Aghanim 1040/1300/1560), and 0.01s ministun per pulse (does not pierce BKB). Caustic Finale explodes on 8s expiry for half damage and 25% slow for 3s.
+- Shadow Shaman: Hex applies Break for its duration.
+- Slark: Shadow Dance passive regen 3/5/7% -> 3/4/5%.
+- Sniper: Assassinate cooldown 20/15/10s -> 30/25/20s.
+- Tauren Chieftain: Echo Stomp damage 80/90/100/110 -> 80/100/120/140 physical and magical (160/180/200/220 -> 160/200/240/280 combined), uninterruptible sleep 0.65s -> 1.5s, cooldown 15s -> 14/13/12/11s, channel 1.4s -> 1.2s, damage/sleep radius 500/475 -> 525. Ancestral Spirit bonus damage 3/6/9/12 -> 6/9/12/15 per creep and 10/20/30/40 -> 12/24/36/48 per hero, mana 110 -> 80/90/100/110, bonus duration 9s -> 12s. Natural Order aura radius 300 -> 325. Earth Splitter max HP damage 35% -> 30/40/50% and slow duration 3/4/5s -> 4/5/6s.
+- Techies: Land Mines limit 20 -> unlimited, trigger radius 200 -> 225, arm delay 0.5s, hits ground couriers.
+- Terrorblade: Reflection range 275 -> 600 (single target).
+- Tidehunter: Kraken Shell damage block 10/20/30/40 -> 12/24/36/48.
+- Ursa: Fury Swipes 500-damage cap removed globally.
+- Venomancer: Plague Ward bounty 14-17 -> 14-17/18-21/22-25/26-30 gold.
+- Wisp: Overcharge HP/mana drain 4.5%/s -> 2.5%/s; Tether MS 17% -> 14/15/16/17% and heal transfer 1.5x -> 1.25/1.35/1.40/1.50x.
+
+### Gameplay and economy
+- Observer Ward: sold individually (150g for 2 -> 75g each), replenish 180s (2 per 6 min), max stock 4, duration 7 min; enemy kill grants 50 + 1.5/min gold (capped at 100g) and 100 XP.
+- Sentry Ward: sold individually (200g for 2 -> 80g each), unlimited stock, duration 4 min; enemy kill grants 25g and 0 XP.
+- Ward credit: summons and illusions credit enemy ward gold to the owning player and XP to the real hero; ally denies and natural expirations grant 0g and 0 XP.
+- Dust of Appearance: sold individually (180g for 2 -> 80g each).
+- Towers: HP increased to 1550 / 2050 / 2050 / 2100 (T1-T4); normal hero respawn time reduced by 5%.
+- Courier: every enemy courier death grants gold to all enemy players and 349 XP to the killer; ground couriers cannot pick up Aegis.
+- Catapults: magic immunity replaced by 80% magic resistance (can be targeted by spells, Midas and Devour).
+- Jungle golems: magic immunity removed.
+- Mega creeps: reduced bonus gained after destroying all three lanes of barracks.
+- Repick: fee 100/150/400g -> 50g in every mode that allows `-repick`.
+- Neutrals and Ancients: spawn blocking areas adjusted.
+
+## Items
+
+- Arcane Boots: mana restore radius 600 -> 900.
+- Battle Fury: damage 65 -> 55, cleave 35% -> 60% (non-stacking); recipe includes Quelling Blade.
+- Blade Mail: reflects 100% pre-reduction damage in its original damage type; does not reflect to spell-immune attackers.
+- Bracer: +6% magic resistance (inherited by Drum of Endurance).
+- Buckler and Mekansm: radius 750 -> 900.
+- Butterfly: evasion can be toggled on/off.
+- Crimson Guard: active radius 750 -> 1200.
+- Desolator: recipe cost 900g -> 700g (total 4100g -> 3900g).
+- Energy Booster: cost 1000g -> 900g.
+- Ghost Scepter: cost 1600g -> 1500g.
+- Helm of the Dominator: dominated creep bonus HP 500 -> 250; dominating restores full HP.
+- Null Talisman: +3% spell damage (inherited by Dagon 1-5).
+- Pipe of Insight: added a non-stacking +10% multiplicative magic resistance aura in 925 AoE (30% individual MR, +9 HP/s, +4 HP/s aura and 400 Barrier unchanged).
+- Quelling Blade: destroys enemy Observer and Sentry Wards in one use (cannot target allied wards).
+- Radiance: burn aura applies a 15% non-stacking miss chance.
+- Ring of Health: cost 875g -> 850g.
+- Scythe of Vyse (Guinsoo): Hex applies Break for its duration.
+- Sellable items: Bloodstone, Diffusal Blade, BKB and Drum of Endurance can now be sold; full-price sellback within 10s; shop sell range 150 -> 850.
+- Stout Shield: cost 250g -> 200g.
+- Vanguard: total cost 2225g -> 2150g.
+- Vladmir's Offering: lifesteal works on ranged attacks.
+- Void Stone: cost 875g -> 850g.
+- Wraith Band: +6 attack speed (inherited by Ring of Aquila).
+
+## New items
 
 - Black Market NPC: added to both bases with new items.
 - Aghanim Upgrader (3000g): combines with Aghanim's Scepter so consuming it keeps the upgrade, +10 all attributes and +200 HP permanently while freeing the slot; later purchases grant +10 all attributes immediately at +1000g per step (4000, 5000...).
@@ -57,15 +127,6 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Ohmic Boots (4625g): Tranquil Boots + Hood of Defiance + recipe; +60 MS and absorbs up to 200 damage from a spell dealing over 70 damage (18s cooldown).
 - Enchanted Mango: +1 HP/s; consume to restore 150 mana to self or an ally.
 - Combo Wards: Observer and Sentry Wards share one inventory slot (double-click to switch) and merge even with a full inventory.
-- Quick Disassembly: double right-click compatible items off cooldown to split into components.
-- Pugna: Life Drain can now be channeled on allied heroes to transfer life (with and without Aghanim's Scepter).
-- Broodmother: Insatiable Hunger adds a 20% PRD chance to bash for 1.0s (pierces BKB, 2.0s internal cooldown, 0 bonus damage, blocked by Break; does not stack with Skull Basher or Abyssal Blade passive while active, though you can still buy them and their passive resumes after the ult ends).
-- Pipe of Insight: added a non-stacking +10% multiplicative magic resistance aura in 925 AoE (30% individual MR, +9 HP/s, +4 HP/s aura and 400 Barrier unchanged).
-- Reconnect (MobazHelper.dll): 300s automatic reconnect window without lag screen when both host and player use MobaZ.
-- Ping Wheel (MobazHelper.dll): 4 directional pings (Danger, On My Way, Back, Missing), 12 languages (`-pwlang`), volume (`-pwvol 0-100`), toggle (`-pw`).
-- Per-player chat mute: `-mute N`, `-unmute N`, `-muteall`, `-unmuteall` mute All and Team chat without muting game audio.
-- Game modes: added `-fastneutrals` (`-fn`), `-unlimitedlevel` (`-ul`) and `-fastfinish` (`-ff`).
-- Commands and UX: fractional `-cam` (such as `-cam 3.5`, also for observers/referees), `-es`/`-ds` auto-selection of summons/wards/illusions, ESC or `-fc` clear text, `-acoff` mute optional announcer extras, `!ping`/`!pingall`, `-recreate` anywhere on the map (60s wait), Sniper 3D AWP sound on Assassinate, borderless window support, full HD mipmaps on loading screen and icons, red pre-mitigation crit numbers, and restrained gore/extreme impact effects.
 
 ## Aghanim's Scepter upgrades
 
@@ -130,72 +191,12 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Wisp: Relocate cooldown 90/75/60s -> 30s.
 - Wraith King (Leoric): Mortal Strike gains +1 effective level (1.5/2.0/2.5/3.0x -> 2.0/2.5/3.0/4.0x crit) and Vampiric Aura lifesteal 15/20/25/30% -> 20/25/30/35% for allies (25/30/35/40% for Leoric).
 
-## Balance
+## Features and quality of life
 
-### Heroes
-- Batrider: Flaming Lasso cast range 100 -> 175.
-- Bloodseeker: Blood Rite damage magical -> pure, delay 3s -> 2.6s.
-- Brewmaster: Primal Split duration 15/17/19s -> 17/19/21s.
-- Bristleback: tower and fountain damage count toward Bristleback reduction and Quill Spray triggers.
-- Clockwerk: Rocket Flare speed 1200 -> 1760.
-- Doom: `-skills on/off` controls whether Devour captures neutral abilities.
-- Earth Spirit: Stone Remnant replenish 30s -> 19.5s.
-- Enigma: Black Hole cooldown 200/190/180s -> 150s.
-- Invoker: Intelligence gain per level 2.5 -> 4.0.
-- Jakiro: attack range 400 -> 500, cast point 0.65s -> 0.25s, Ice Path range 1100 -> 1300.
-- Juggernaut: Healing Ward follows the hero automatically when summoned.
-- Kunkka: can equip Quelling Blade.
-- Legion Commander: Press the Attack can target spell-immune allies, including herself under BKB.
-- Lifestealer: Open Wounds cast range 200/300/400/500 -> 300/400/500/600.
-- Lion: Hex applies Break for its duration.
-- Morphling: Replicate illusion damage dealt 50% -> 80% (damage taken unchanged at 100%).
-- Oracle: False Promise cooldown 20s -> 30s.
-- Pit Lord: Firestorm deals 33% damage to structures; Atrophy Aura duration 30/35/40/45s -> 105s; Pit of Malice reveals 800 AoE and roots units if spell immunity ends inside.
-- Sand King: Epicenter channel 2.0s -> 1.2s, pulse damage 110 -> 130 (780/1040/1300; Aghanim 1040/1300/1560), and 0.01s ministun per pulse (does not pierce BKB). Caustic Finale explodes on 8s expiry for half damage and 25% slow for 3s.
-- Shadow Shaman: Hex applies Break for its duration.
-- Slark: Shadow Dance passive regen 3/5/7% -> 3/4/5%.
-- Sniper: Assassinate cooldown 20/15/10s -> 30/25/20s.
-- Tauren Chieftain: Echo Stomp damage 80/90/100/110 -> 80/100/120/140 physical and magical (160/180/200/220 -> 160/200/240/280 combined), uninterruptible sleep 0.65s -> 1.5s, cooldown 15s -> 14/13/12/11s, channel 1.4s -> 1.2s, damage/sleep radius 500/475 -> 525. Ancestral Spirit bonus damage 3/6/9/12 -> 6/9/12/15 per creep and 10/20/30/40 -> 12/24/36/48 per hero, mana 110 -> 80/90/100/110, bonus duration 9s -> 12s. Natural Order aura radius 300 -> 325. Earth Splitter max HP damage 35% -> 30/40/50% and slow duration 3/4/5s -> 4/5/6s.
-- Techies: Land Mines limit 20 -> unlimited, trigger radius 200 -> 225, arm delay 0.5s, hits ground couriers.
-- Terrorblade: Reflection range 275 -> 600 (single target).
-- Tidehunter: Kraken Shell damage block 10/20/30/40 -> 12/24/36/48.
-- Ursa: Fury Swipes 500-damage cap removed globally.
-- Venomancer: Plague Ward bounty 14-17 -> 14-17/18-21/22-25/26-30 gold.
-- Wisp: Overcharge HP/mana drain 4.5%/s -> 2.5%/s; Tether MS 17% -> 14/15/16/17% and heal transfer 1.5x -> 1.25/1.35/1.40/1.50x.
-
-### Items
-- Arcane Boots: mana restore radius 600 -> 900.
-- Battle Fury: damage 65 -> 55, cleave 35% -> 60% (non-stacking); recipe includes Quelling Blade.
-- Blade Mail: reflects 100% pre-reduction damage in its original damage type; does not reflect to spell-immune attackers.
-- Bracer: +6% magic resistance (inherited by Drum of Endurance).
-- Buckler and Mekansm: radius 750 -> 900.
-- Butterfly: evasion can be toggled on/off.
-- Crimson Guard: active radius 750 -> 1200.
-- Desolator: recipe cost 900g -> 700g (total 4100g -> 3900g).
-- Energy Booster: cost 1000g -> 900g.
-- Ghost Scepter: cost 1600g -> 1500g.
-- Helm of the Dominator: dominated creep bonus HP 500 -> 250; dominating restores full HP.
-- Null Talisman: +3% spell damage (inherited by Dagon 1-5).
-- Quelling Blade: destroys enemy Observer and Sentry Wards in one use (cannot target allied wards).
-- Radiance: burn aura applies a 15% non-stacking miss chance.
-- Ring of Health: cost 875g -> 850g.
-- Scythe of Vyse (Guinsoo): Hex applies Break for its duration.
-- Sellable items: Bloodstone, Diffusal Blade, BKB and Drum of Endurance can now be sold; full-price sellback within 10s; shop sell range 150 -> 850.
-- Stout Shield: cost 250g -> 200g.
-- Vanguard: total cost 2225g -> 2150g.
-- Vladmir's Offering: lifesteal works on ranged attacks.
-- Void Stone: cost 875g -> 850g.
-- Wraith Band: +6 attack speed (inherited by Ring of Aquila).
-
-### Gameplay and economy
-- Observer Ward: sold individually (150g for 2 -> 75g each), replenish 180s (2 per 6 min), max stock 4, duration 7 min; enemy kill grants 50 + 1.5/min gold (capped at 100g) and 100 XP.
-- Sentry Ward: sold individually (200g for 2 -> 80g each), unlimited stock, duration 4 min; enemy kill grants 25g and 0 XP.
-- Ward credit: summons and illusions credit enemy ward gold to the owning player and XP to the real hero; ally denies and natural expirations grant 0g and 0 XP.
-- Dust of Appearance: sold individually (180g for 2 -> 80g each).
-- Towers: HP increased to 1550 / 2050 / 2050 / 2100 (T1-T4); normal hero respawn time reduced by 5%.
-- Courier: every enemy courier death grants gold to all enemy players and 349 XP to the killer; ground couriers cannot pick up Aegis.
-- Catapults: magic immunity replaced by 80% magic resistance (can be targeted by spells, Midas and Devour).
-- Jungle golems: magic immunity removed.
-- Mega creeps: reduced bonus gained after destroying all three lanes of barracks.
-- Repick: fee 100/150/400g -> 50g in every mode that allows `-repick`.
-- Neutrals and Ancients: spawn blocking areas adjusted.
+- Quick Disassembly: double right-click compatible items off cooldown to split into components.
+- Inventory and cooldowns: items on cooldown can be moved and dropped, and long cooldowns no longer delay shorter ones.
+- Reconnect (MobazHelper.dll): 300s automatic reconnect window without lag screen when both host and player use MobaZ.
+- Ping Wheel (MobazHelper.dll): 4 directional pings (Danger, On My Way, Back, Missing), 12 languages (`-pwlang`), volume (`-pwvol 0-100`), toggle (`-pw`).
+- Per-player chat mute: `-mute N`, `-unmute N`, `-muteall`, `-unmuteall` mute All and Team chat without muting game audio.
+- Game modes: added `-fastneutrals` (`-fn`), `-unlimitedlevel` (`-ul`) and `-fastfinish` (`-ff`).
+- Commands and UX: fractional `-cam` (such as `-cam 3.5`, also for observers/referees), `-es`/`-ds` auto-selection of summons/wards/illusions, ESC or `-fc` clear text, `-acoff` mute optional announcer extras, `!ping`/`!pingall`, `-recreate` anywhere on the map (60s wait), Sniper 3D AWP sound on Assassinate, borderless window support, full HD mipmaps on loading screen and icons, red pre-mitigation crit numbers, and restrained gore/extreme impact effects.
