@@ -90,13 +90,22 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Lion: Hex applies Break for its duration.
 - Morphling: Replicate illusion damage dealt 50% -> 80% (damage taken unchanged at 100%).
 - Oracle: False Promise cooldown 20s -> 30s.
-- Pit Lord: Firestorm deals 33% damage to structures; Atrophy Aura duration 30/35/40/45s -> 105s; Pit of Malice reveals 800 AoE and roots units if spell immunity ends inside.
+- Pit Lord:
+  - Firestorm: deals 33% damage to structures.
+  - Atrophy Aura: bonus damage duration 30/35/40/45s -> 105s.
+  - Pit of Malice: reveals 800 AoE and roots units if spell immunity ends inside.
 - Pugna: Life Drain can now be channeled on allied heroes to transfer life (with and without Aghanim's Scepter).
-- Sand King: Epicenter channel 2.0s -> 1.2s, pulse damage 110 -> 130 (780/1040/1300; Aghanim 1040/1300/1560), and 0.01s ministun per pulse (does not pierce BKB). Caustic Finale explodes on 8s expiry for half damage and 25% slow for 3s.
+- Sand King:
+  - Epicenter: channel 2.0s -> 1.2s, pulse damage 110 -> 130, and 0.01s ministun per pulse (blocked by BKB).
+  - Caustic Finale: explodes on 8s expiry for half damage and 25% slow for 3s.
 - Shadow Shaman: Hex applies Break for its duration.
 - Slark: Shadow Dance passive regen 3/5/7% -> 3/4/5%.
 - Sniper: Assassinate cooldown 20/15/10s -> 30/25/20s.
-- Tauren Chieftain: Echo Stomp damage 80/90/100/110 -> 80/100/120/140 physical and magical (160/180/200/220 -> 160/200/240/280 combined), uninterruptible sleep 0.65s -> 1.5s, cooldown 15s -> 14/13/12/11s, channel 1.4s -> 1.2s, damage/sleep radius 500/475 -> 525. Ancestral Spirit bonus damage 3/6/9/12 -> 6/9/12/15 per creep and 10/20/30/40 -> 12/24/36/48 per hero, mana 110 -> 80/90/100/110, bonus duration 9s -> 12s. Natural Order aura radius 300 -> 325. Earth Splitter max HP damage 35% -> 30/40/50% and slow duration 3/4/5s -> 4/5/6s.
+- Tauren Chieftain:
+  - Echo Stomp: damage 80/90/100/110 -> 80/100/120/140 per type, grace sleep 0.65s -> 1.5s, cooldown 15s -> 14/13/12/11s, channel 1.4s -> 1.2s, radius 500/475 -> 525.
+  - Ancestral Spirit: bonus damage 3/6/9/12 -> 6/9/12/15 per creep and 10/20/30/40 -> 12/24/36/48 per hero, mana 110 -> 80/90/100/110, duration 9s -> 12s.
+  - Natural Order: aura radius 300 -> 325.
+  - Earth Splitter: max HP damage 35% -> 30/40/50%, slow duration 3/4/5s -> 4/5/6s.
 - Techies: Land Mines limit 20 -> unlimited, trigger radius 200 -> 225, arm delay 0.5s, hits ground couriers.
 - Terrorblade: Reflection range 275 -> 600 (single target).
 - Tidehunter: Kraken Shell damage block 10/20/30/40 -> 12/24/36/48.
@@ -131,7 +140,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Ghost Scepter: cost 1600g -> 1500g.
 - Helm of the Dominator: dominated creep bonus HP 500 -> 250; dominating restores full HP.
 - Null Talisman: +3% spell damage (inherited by Dagon 1-5).
-- Pipe of Insight: added a non-stacking +10% multiplicative magic resistance aura in 925 AoE (30% individual MR, +9 HP/s, +4 HP/s aura and 400 Barrier unchanged).
+- Pipe of Insight: added a non-stacking +10% magic resistance aura in 925 AoE.
 - Quelling Blade: destroys enemy Observer and Sentry Wards in one use (cannot target allied wards).
 - Radiance: burn aura applies a 15% non-stacking miss chance.
 - Ring of Health: cost 875g -> 850g.
@@ -192,7 +201,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Magnus: Reverse Polarity releases 3 Shockwaves forward (125/150/175 damage each).
 - Medusa: Split Shot hits +1 target (3/4/5/6), 100% primary damage, secondary damage 80% -> 90% (extended by Dragon Lance and Hurricane Pike).
 - Mirana: Sacred Arrow range 3000 -> 4000 and removes distance caps on stun and bonus damage (up to ~12.5s stun and 670 raw damage at max range).
-- Morphling: Replicate can copy Morphling himself and allied heroes, duration 30/45/60s -> 90s, creation cooldown 80s -> 120s (reset by Refresher Orb, not reset by selling/dropping Scepter or early replica death), and Morph Replicate swaps places keeping the replica alive (30s swap cooldown).
+- Morphling: Replicate can copy Morphling and allied heroes, duration 30/45/60s -> 90s, cooldown 80s -> 120s, and Morph Replicate swaps places keeping the replica alive (30s swap cooldown).
 - Naga Siren: Song of the Siren heals nearby allies for 6% of max HP per second.
 - Nature's Prophet: enemies hit by Wrath of Nature spawn Treants if they die within 4s (heroes spawn a Greater Treant).
 - Nyx Assassin: Spiked Carapace reflection 100% -> 200%, permanent +6 HP/s regeneration, and +15% magic resistance.
