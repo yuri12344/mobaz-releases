@@ -10,29 +10,64 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 
 - Pugna: Decrepify slow on enemies 25% -> 50% to match its tooltip (allies stay at 25%).
 - Earthshaker: Echo Slam initial damage 160/210/270 -> 200/265/340 to match its tooltip (echo damage unchanged).
-- Broodmother: Spin Web regeneration 0 -> 2/4/6/8 HP/s inside a web (overlapping webs do not stack).
-- Riki: Permanent Invisibility regeneration 4/4/4/4 -> 4/5/6/7 HP/s.
+- Broodmother: Spin Web regeneration 0 -> 2/4/6/8 HP/s inside a web (overlapping webs do not stack), and fixed movement, invisibility and web updates when leveling Spin Web.
+- Riki: Permanent Invisibility regeneration 4/4/4/4 -> 4/5/6/7 HP/s, and illusions no longer deal Backstab bonus damage.
 - Night Stalker: Darkness enemy vision reduction was broken and now reduces enemy vision on all units except couriers (800 -> 672, higher vision -> ~700-780, restored when night ends).
 - Disruptor: Static Storm damage radius 475 and silence radius 450 -> 500 to match its cast preview and tooltip. Kinetic Field now holds units moving above 650 MS (blinks, spell-immune units and Meat Hook still cross it).
 - Omniknight: Purification now deals pure damage as its tooltip states (still blocked by magic immunity).
 - Timbersaw: Whirling Death now deals pure damage when cutting trees as its tooltip states (still blocked by magic immunity).
 - Pudge: Meat Hook deals pure damage and reach 900/1000/1100/1200 -> 1000/1100/1200/1300 to match its cast range.
 - Terrorblade: Sunder minimum enemy HP fixed at 20% at all levels (previously worked only at level 2).
-- Templar Assassin: Psi Blades spill length no longer depends on map position, fixed at 590/630/670/710.
+- Templar Assassin: Psi Blades spill length no longer depends on map position, fixed at 590/630/670/710, and Psi Blades properly hits Chaos Knight illusions.
 - Undying: Soul Rip max units counted 11/13/15/17 -> 10/12/14/16.
 - Pit Lord: Dark Rift delay 5/4/3s -> 6/5/4s; Pit of Malice corpses 0 -> 5.
-- Bloodseeker: Rupture movement damage now properly blocks Blink Dagger, and Thirst no longer flickers low-HP targets out of vision.
+- Bloodseeker: Rupture movement damage blocks Blink Dagger; Thirst vision and speed work properly above the speed limit, at night and during Darkness, and low-HP targets no longer flicker out of vision (including in Wind Walk).
 - Queen of Pain and Dark Seer: casting Sonic Wave or Wall of Replica at the map edge no longer crashes Warcraft III.
+- Axe and Razor: Berserker's Call and Eye of the Storm (with and without Aghanim) no longer target invulnerable units.
+- Bounty Hunter: reapplying Maim refreshes its duration.
+- Dark Seer: Ion Shell keeps the damage of the level used at cast time.
+- Dazzle: overlapping Weaves stack properly and each application removes only its own armor.
+- Death Prophet: Exorcism no longer loses spirits on long teleports.
+- Dragon Knight and Winter Wyvern: using Manta Style during transformation preserves the form.
+- Drow Ranger: Trueshot Aura uses the highest valid allied source and updates properly when a unit changes owner.
+- Earth Spirit: Petrify blocked by Linken's Sphere leaves no stone, and acquiring Aghanim during Rolling Boulder grants Petrify.
+- Enigma: Black Hole properly ends channeling and its granted vision.
+- Jakiro: Macropyre fixes tick count and cast-time dummy so overlapping casts do not interfere.
+- Juggernaut and hero visuals: Omnislash, Eye of Skadi and reflected Snowball restore each hero's original vertex tint.
+- Luna: Moon Glaives works with Monkey King Bar, stops stacking stray slow effects, and identifies bounce packets cleanly so primary-target switches and evasion rolls work properly.
+- Lycan: Shapeshift ends its speed lock when returning to human form.
+- Medusa: Split Shot works with Monkey King Bar.
+- Oracle: reapplying Fate's Edict replaces the previous one without ending protection early; Fortune's End dispels only the target hit.
+- Rubick: stolen Flaming Lasso lasts 3/3.5/4s and uses the correct level with or without Aghanim.
+- Shadow Fiend: fixed Requiem angular spacing (`360.0 / lines`) eliminating the 24-degree dead gap, and fixed a memory leak when dying without Requiem learned.
+- Skywrath Mage: fixed removing and reapplying Ancient Seal across Time Lapse, Manta Style and dispels.
+- Slardar: one Bash no longer deals repeated damage at high attack speed.
+- Slark: resumes attacking cleanly after Shadow Dance and properly protects against Rocket Barrage and Zeus's reveal.
+- Spectre and Centaur: Spectral Dagger and Stampede properly allow crossing cliffs.
+- Spectre and Nyx Assassin: Dispersion and Spiked Carapace reduce incoming hits before application and protect against lethal hits.
+- Spirit Breaker: Charge of Darkness blocked by Linken's Sphere properly starts its 12s cooldown.
+- Storm Spirit: Ball Lightning cast on himself or at very short range no longer overshoots the target.
+- Sven: God's Strength with Aghanim keeps Sven's own bonus on repeated casts.
+- Treant Protector: fixed Eyes in the Forest detection by Gem and Sentry and removal when the tree is cut.
+- Troll Warlord: switching to ranged updates attack range immediately without needing to stop first.
+- Ursa: Enrage applies its bonus damage properly at high HP, and fixed the 0.31s Fury Swipes target-switch bleed window.
+- Weaver: Time Lapse removes Sticky Napalm charges.
+- Wraith King (Leoric): Vampiric Aura no longer heals when attacking illusions.
+- Blink Dagger and limited Blinks: queued Blinks (such as during Pounce) can no longer land past their maximum range.
 - Phase Boots: no longer suppresses Slardar and Faceless Void Bash.
-- Monkey King Bar and Sange & Yasha: now work properly together with critical strikes.
+- Wind Walk: backstab bonus damage no longer crits.
+- Monkey King Bar and Sange & Yasha: work properly together with critical strikes (including Jinada), and MKB true-strike handles concurrent high-AS swings cleanly.
 - Linken's Sphere: no longer recharges after selling or dropping the last sphere.
 - BKB: keeps spell immunity during Manta Style and Troll/Dragon Knight transformations without granting immunity to illusions.
+- Manta Style: no longer prints a chat message on every use.
+- Shiva's Guard: optimized blast hits and slows every enemy in range, including invisible units.
+- Items and orders: activating items (such as Mjollnir) while auto-attacking no longer pulls your hero back to an old move point; selling a Scepter only removes the Aghanim upgrade when it was the last Scepter.
+- Courier: death is announced once instead of twice; fixed combining items with a full inventory and delivering a Bottle with a rune.
 - Hold Position: no longer lets heroes walk off to chase targets.
 - Buyback: a failed resurrection refunds the gold and does not trigger cooldown.
-- Spectre and Centaur: Spectral Dagger and Stampede properly allow crossing cliffs.
-- Death Prophet and Lycan: Exorcism no longer loses spirits on long teleports, and Shapeshift releases speed lock when returning to human form.
-- Tooltips: audited and fixed 240+ inaccurate 6.83d hero ability tooltips to match actual values.
-- Long matches: fixed timer and handle leaks.
+- Leavers and modes: a kicked player's gold is split once (and kept if no teammate remains), and Single Draft (`-sdso`) hero selection works past 3 minutes.
+- Multi-target spells and long matches: fixed an issue that could interrupt spell effects with many simultaneous targets, and fixed timer, temporary-unit and handle leaks.
+- Tooltips: audited and fixed 240+ inaccurate 6.83d hero ability tooltips to match actual values, and removed outdated orb-stacking warnings.
 
 ## Balance
 
