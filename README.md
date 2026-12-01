@@ -76,7 +76,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Bloodseeker: Blood Rite damage magical -> pure, delay 3s -> 2.6s.
 - Brewmaster: Primal Split duration 15/17/19s -> 17/19/21s.
 - Bristleback: tower and fountain damage count toward Bristleback reduction and Quill Spray triggers.
-- Broodmother: Insatiable Hunger adds a 20% PRD chance to bash for 1.0s (pierces BKB, 2.0s internal cooldown, 0 bonus damage, blocked by Break; does not stack with Skull Basher or Abyssal Blade passive while active, though you can still buy them and their passive resumes after the ult ends).
+- Broodmother: Insatiable Hunger adds a 20% chance to bash for 1.0s (pierces BKB, 2.0s cooldown; does not stack with Basher/Abyssal while active).
 - Clockwerk: Rocket Flare speed 1200 -> 1760.
 - Doom: `-skills on/off` controls whether Devour captures neutral abilities.
 - Earth Spirit: Stone Remnant replenish 30s -> 19.5s.
