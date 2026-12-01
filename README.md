@@ -52,7 +52,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Troll Warlord: switching to ranged updates attack range immediately without needing to stop first.
 - Ursa: Enrage applies its bonus damage properly at high HP, and fixed the 0.31s Fury Swipes target-switch bleed window.
 - Weaver: Time Lapse removes Sticky Napalm charges.
-- Wraith King (Leoric): Vampiric Aura no longer heals when attacking illusions.
+- Wraith King (Leoric): ranged Vampiric Aura no longer heals when attacking illusions (matching melee lifesteal).
 - Blink Dagger and limited Blinks: queued Blinks (such as during Pounce) can no longer land past their maximum range.
 - Phase Boots: no longer suppresses Slardar and Faceless Void Bash.
 - Wind Walk: backstab bonus damage no longer crits.
@@ -234,4 +234,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Ping Wheel (MobazHelper.dll): 4 directional pings (Danger, On My Way, Back, Missing), 12 languages (`-pwlang`), volume (`-pwvol 0-100`), toggle (`-pw`).
 - Per-player chat mute: `-mute N`, `-unmute N`, `-muteall`, `-unmuteall` mute All and Team chat without muting game audio.
 - Game modes: added `-fastneutrals` (`-fn`), `-unlimitedlevel` (`-ul`) and `-fastfinish` (`-ff`).
-- Commands and UX: fractional `-cam` (such as `-cam 3.5`, also for observers/referees), `-es`/`-ds` auto-selection of summons/wards/illusions, ESC or `-fc` clear text, `-acoff` mute optional announcer extras, `!ping`/`!pingall`, `-recreate` anywhere on the map (60s wait), Sniper 3D AWP sound on Assassinate, borderless window support, full HD mipmaps on loading screen and icons, red pre-mitigation crit numbers, and restrained gore/extreme impact effects.
+- Custom announcer combos and kill audio: queued kill-audio cadence (First Blood, Streak, Multikill / Ownage, UT2004-style Multikill Bonus and Beyond Godlike / Skaarj / Ludicrous Kill combos, Shutdown, Denied, and Full HP Delete / `OBLITERATED!` when killed from 100% HP) playing in order without overlap; pregame countdown; end-of-game victory/defeat announcements removed; `-acoff` mutes all optional MobaZ voice extras locally without affecting gameplay.
+- Hero, skillshot and clutch sounds/callouts: Sniper 3D distance-attenuated AWP shot on Assassinate launches (including Rubick Spell Steal) and `Headshot` on Assassinate kills, Pudge `Get over here!` on max-range level 4 Meat Hook catches, Mirana and Clockwerk `Nice catch!` on long-range Sacred Arrow and Hookshot hits, Buyback audio cue, and clutch save callouts (`NICE TRY!`, `DAMAGE? WHAT DAMAGE?`, `NOT YET!`, `NOPE!`, `RIGHT BACK AT YOU!`) for Shallow Grave, Backtrack, Borrowed Time, Linken's Sphere and Lotus Orb on ultimates.
+- Gore and visual feedback: red pre-mitigation crit numbers, restrained blood/impact effects on heavy crits and kills (80%/90% HP extreme impacts, Dagger/Culling Blade/Aghanim Dismember finishers), and visual/audio cues on permanent Aghanim Upgrader and Moon Shard consumption.
+- Commands and UX: fractional `-cam` (such as `-cam 3.5`, also for observers/referees), `-es`/`-ds` auto-selection of summons/wards/illusions, ESC or `-fc` clear text, `!ping`/`!pingall`, `-recreate` anywhere on the map (60s wait), observer minimap color cycling, borderless window support, and full HD mipmaps on loading screen and icons.
