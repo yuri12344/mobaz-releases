@@ -1,10 +1,21 @@
-# DotA v6.83d MobaZ v1.8
+# DotA v6.83d MobaZ v1.8.5
 
 Map release for Warcraft III: The Frozen Throne 1.26a.
 
-- Download: [dota683d_mobaz_v1_8.w3x](https://github.com/yuri12344/mobaz-releases/releases/download/mobaz-v1.8/dota683d_mobaz_v1_8.w3x) (8,179,791 bytes)
-- SHA-256: `543de261f0e9048b7dbe33ebb71070344021291da6cd154873e3f10cf34047fb`
+- Download: [dota683d_mobaz_v1_8_5.w3x](https://github.com/yuri12344/mobaz-releases/releases/download/mobaz-v1.8.5/dota683d_mobaz_v1_8_5.w3x) (8,197,342 bytes)
+- SHA-256: `7e4d65dee354dd5012938d8fd5df4e63fea3b531ad99d52eb736fa4068516a53`
 - Previous releases: [Releases](https://github.com/yuri12344/mobaz-releases/releases)
+
+## What's new in v1.8.5 (since v1.8)
+
+- **Ironwood Branch — Plant Tree:** active target-point ability (400 cast range, 0 mana, 0 cooldown) that consumes the Ironwood Branch transactionally on tree creation to plant a 15-second temporary tree with full natural tree collision, vision blocking, and interactions (Tango, Timbersaw Whirling Death pure damage & Timber Chain, Windrunner Shackleshot, Nature's Prophet Force of Nature), no post-expiry regeneration, and Hold Position preservation. Price (50g) and +1 All Attributes unchanged.
+- **Windrunner (Aghanim's Scepter):** Focus Fire now allows attacking the target while moving (single-clock controller with full proc/aggro/disarm/channeling/invisibility gates and NAT0 fallback).
+- **Wards & Item Combines:** independent wards no longer reflect damage via Blade Mail, show a lifetime mana bar, and items on cooldown can be combined cleanly.
+- **Responsiveness & Order Preservation:**
+  - Set `ReactionDelay=0.0` (matching Allstars 6.85n/7.03b2) for snappier hero auto-acquire.
+  - **Abaddon Borrowed Time:** removed 9ms Wind Walk invisibility flicker (`DataA=40.001`) and eliminated order loss on auto-trigger (NAT1 native cooldown + NAT0 order-protected fallback).
+  - **Slark Shadow Dance & Troll Warlord Berserker's Rage:** fixed Move and Attack order preservation across transformation and ShowUnit resets.
+  - **Active Items (`ItemOrderPreservation`):** fixed Blink Dagger, self-displacing Force Staff / Hurricane Pike (preserving ally-cast and all 4 unlimited-range Pike attacks), Glimmer Cape self-cast (preserving Move, downgrading Attack-Move to Move, leaving ally-cast intact), Shadow Blade / Silver Edge / Shadow Amulet stealth fade, and offensive/dual-use targeted items (Dagon 1–5, Scythe of Vyse, Orchid, Abyssal Blade, Eul's, Rod of Atos, Heaven's Halberd, Veil, Midas, Dominator, Bloodstone; and enemy-only cancellation for Diffusal Blade, Ethereal Blade, Medallion, Solar Crest, Urn, and Spirit Vessel so self/ally casts keep movement).
 
 ## 6.83d bug fixes
 
