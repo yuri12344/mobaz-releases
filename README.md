@@ -62,7 +62,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - BKB: keeps spell immunity during Manta Style and Troll/Dragon Knight transformations without granting immunity to illusions.
 - Manta Style: no longer prints a chat message on every use.
 - Shiva's Guard: optimized blast hits and slows every enemy in range, including invisible units.
-- Items and orders: active items preserve movement and attack orders without pulling heroes back after Blink Dagger, self-displacing Force Staff/Hurricane Pike, or offensive targeted casts, without breaking stealth fade on Shadow Blade/Silver Edge/Shadow Amulet/Glimmer Cape self-cast, and while preserving self/ally movement casts on dual-use items (Diffusal Blade, Ethereal Blade, Medallion, Solar Crest, Urn, Spirit Vessel) and Hold Position across Ironwood Branch Plant Tree; selling a Scepter only removes the Aghanim upgrade when it was the last Scepter.
+- Items and orders: activating items (such as Mjollnir) while auto-attacking no longer interrupts your active order or pulls your hero back to an old move point; selling a Scepter only removes the Aghanim upgrade when it was the last Scepter.
 - Courier: death is announced once instead of twice; fixed combining items with a full inventory and delivering a Bottle with a rune.
 - Hold Position: no longer lets heroes walk off to chase targets.
 - Buyback: a failed resurrection refunds the gold and does not trigger cooldown.
