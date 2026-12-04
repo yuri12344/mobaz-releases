@@ -6,17 +6,6 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - SHA-256: `7e4d65dee354dd5012938d8fd5df4e63fea3b531ad99d52eb736fa4068516a53`
 - Previous releases: [Releases](https://github.com/yuri12344/mobaz-releases/releases)
 
-## What's new in v1.8.5 (since v1.8)
-
-- **Ironwood Branch — Plant Tree:** active target-point ability (400 cast range, 0 mana, 0 cooldown) that consumes the Ironwood Branch transactionally on tree creation to plant a 15-second temporary tree with full natural tree collision, vision blocking, and interactions (Tango, Timbersaw Whirling Death pure damage & Timber Chain, Windrunner Shackleshot, Nature's Prophet Force of Nature), no post-expiry regeneration, and Hold Position preservation. Price (50g) and +1 All Attributes unchanged.
-- **Windrunner (Aghanim's Scepter):** Focus Fire now allows attacking the target while moving (single-clock controller with full proc/aggro/disarm/channeling/invisibility gates and NAT0 fallback).
-- **Wards & Item Combines:** independent wards no longer reflect damage via Blade Mail, show a lifetime mana bar, and items on cooldown can be combined cleanly.
-- **Responsiveness & Order Preservation:**
-  - Set `ReactionDelay=0.0` (matching Allstars 6.85n/7.03b2) for snappier hero auto-acquire.
-  - **Abaddon Borrowed Time:** removed 9ms Wind Walk invisibility flicker (`DataA=40.001`) and eliminated order loss on auto-trigger (NAT1 native cooldown + NAT0 order-protected fallback).
-  - **Slark Shadow Dance & Troll Warlord Berserker's Rage:** fixed Move and Attack order preservation across transformation and ShowUnit resets.
-  - **Active Items (`ItemOrderPreservation`):** fixed Blink Dagger, self-displacing Force Staff / Hurricane Pike (preserving ally-cast and all 4 unlimited-range Pike attacks), Glimmer Cape self-cast (preserving Move, downgrading Attack-Move to Move, leaving ally-cast intact), Shadow Blade / Silver Edge / Shadow Amulet stealth fade, and offensive/dual-use targeted items (Dagon 1–5, Scythe of Vyse, Orchid, Abyssal Blade, Eul's, Rod of Atos, Heaven's Halberd, Veil, Midas, Dominator, Bloodstone; and enemy-only cancellation for Diffusal Blade, Ethereal Blade, Medallion, Solar Crest, Urn, and Spirit Vessel so self/ally casts keep movement).
-
 ## 6.83d bug fixes
 
 - Pugna: Decrepify slow on enemies 25% -> 50% to match its tooltip (allies stay at 25%).
@@ -34,6 +23,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Pit Lord: Dark Rift delay 5/4/3s -> 6/5/4s; Pit of Malice corpses 0 -> 5.
 - Bloodseeker: Rupture movement damage blocks Blink Dagger; Thirst vision and speed work properly above the speed limit, at night and during Darkness, and low-HP targets no longer flicker out of vision (including in Wind Walk).
 - Queen of Pain and Dark Seer: casting Sonic Wave or Wall of Replica at the map edge no longer crashes Warcraft III.
+- Abaddon: Borrowed Time auto-trigger no longer causes a brief invisibility flicker or drops active Move/Attack orders.
 - Axe and Razor: Berserker's Call and Eye of the Storm (with and without Aghanim) no longer target invulnerable units.
 - Bounty Hunter: reapplying Maim refreshes its duration.
 - Dark Seer: Ion Shell keeps the damage of the level used at cast time.
@@ -53,14 +43,14 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Shadow Fiend: fixed Requiem angular spacing (`360.0 / lines`) eliminating the 24-degree dead gap, and fixed a memory leak when dying without Requiem learned.
 - Skywrath Mage: fixed removing and reapplying Ancient Seal across Time Lapse, Manta Style and dispels.
 - Slardar: one Bash no longer deals repeated damage at high attack speed.
-- Slark: resumes attacking cleanly after Shadow Dance and properly protects against Rocket Barrage and Zeus's reveal.
+- Slark: preserves Move and Attack orders across Shadow Dance and properly protects against Rocket Barrage and Zeus's reveal.
 - Spectre and Centaur: Spectral Dagger and Stampede properly allow crossing cliffs.
 - Spectre and Nyx Assassin: Dispersion and Spiked Carapace reduce incoming hits before application and protect against lethal hits.
 - Spirit Breaker: Charge of Darkness blocked by Linken's Sphere properly starts its 12s cooldown.
 - Storm Spirit: Ball Lightning cast on himself or at very short range no longer overshoots the target.
 - Sven: God's Strength with Aghanim keeps Sven's own bonus on repeated casts.
 - Treant Protector: fixed Eyes in the Forest detection by Gem and Sentry and removal when the tree is cut.
-- Troll Warlord: switching to ranged updates attack range immediately without needing to stop first.
+- Troll Warlord: switching to ranged updates attack range immediately without needing to stop or dropping Attack orders.
 - Ursa: Enrage applies its bonus damage properly at high HP, and fixed the 0.31s Fury Swipes target-switch bleed window.
 - Weaver: Time Lapse removes Sticky Napalm charges.
 - Wraith King (Leoric): ranged Vampiric Aura no longer heals when attacking illusions (matching melee lifesteal).
@@ -72,7 +62,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - BKB: keeps spell immunity during Manta Style and Troll/Dragon Knight transformations without granting immunity to illusions.
 - Manta Style: no longer prints a chat message on every use.
 - Shiva's Guard: optimized blast hits and slows every enemy in range, including invisible units.
-- Items and orders: activating items (such as Mjollnir) while auto-attacking no longer pulls your hero back to an old move point; selling a Scepter only removes the Aghanim upgrade when it was the last Scepter.
+- Items and orders: active items preserve movement and attack orders without pulling heroes back after Blink Dagger, self-displacing Force Staff/Hurricane Pike, or offensive targeted casts, without breaking stealth fade on Shadow Blade/Silver Edge/Shadow Amulet/Glimmer Cape self-cast, and while preserving self/ally movement casts on dual-use items (Diffusal Blade, Ethereal Blade, Medallion, Solar Crest, Urn, Spirit Vessel) and Hold Position across Ironwood Branch Plant Tree; selling a Scepter only removes the Aghanim upgrade when it was the last Scepter.
 - Courier: death is announced once instead of twice; fixed combining items with a full inventory and delivering a Bottle with a rune.
 - Hold Position: no longer lets heroes walk off to chase targets.
 - Buyback: a failed resurrection refunds the gold and does not trigger cooldown.
@@ -141,7 +131,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 
 - Arcane Boots: mana restore radius 600 -> 900.
 - Battle Fury: damage 65 -> 55, cleave 35% -> 60% (non-stacking); recipe includes Quelling Blade.
-- Blade Mail: reflects 100% pre-reduction damage in its original damage type; does not reflect to spell-immune attackers.
+- Blade Mail: reflects 100% pre-reduction damage in its original damage type; does not reflect to spell-immune attackers or independent wards.
 - Bracer: +6% magic resistance (inherited by Drum of Endurance).
 - Buckler and Mekansm: radius 750 -> 900.
 - Butterfly: evasion can be toggled on/off.
@@ -150,6 +140,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Energy Booster: cost 1000g -> 900g.
 - Ghost Scepter: cost 1600g -> 1500g.
 - Helm of the Dominator: dominated creep bonus HP 500 -> 250; dominating restores full HP.
+- Ironwood Branch: added Plant Tree active (400 cast range, 0 mana, 0 cooldown) that consumes the branch to plant a 15-second temporary tree with natural collision, vision occlusion and tree interactions (price and +1 All Attributes unchanged).
 - Null Talisman: +3% spell damage (inherited by Dagon 1-5).
 - Pipe of Insight: added a non-stacking +10% magic resistance aura in 925 AoE.
 - Quelling Blade: destroys enemy Observer and Sentry Wards in one use (cannot target allied wards).
@@ -242,6 +233,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Ursa: Enrage uses 5/6/7% of max HP instead of current HP and Fury Swipes damage per stack increases by 50% (15/20/25/30 -> 22.5/30/37.5/45).
 - Viper: Viper Strike DPS 60/100/145 -> 80/120/160 and applies Break for its duration.
 - Weaver: Time Lapse can target allied heroes within 1000 range.
+- Windrunner: Focus Fire allows attacking the target while moving.
 - Winter Wyvern: Winter's Curse radius 350 -> 400 and duration 2.5/2.75/3s -> 3.5/3.75/4s.
 - Wisp: Relocate cooldown 90/75/60s -> 30s.
 - Wraith King (Leoric): Mortal Strike gains +1 effective level (1.5/2.0/2.5/3.0x -> 2.0/2.5/3.0/4.0x crit) and Vampiric Aura lifesteal 15/20/25/30% -> 20/25/30/35% for allies (25/30/35/40% for Leoric).
@@ -249,7 +241,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 ## Features and quality of life
 
 - Quick Disassembly: double right-click compatible items off cooldown to split into components.
-- Inventory and cooldowns: items on cooldown can be moved and dropped, and long cooldowns no longer delay shorter ones.
+- Inventory and cooldowns: items on cooldown can be moved, dropped and combined, and long cooldowns no longer delay shorter ones.
 - Reconnect (MobazHelper.dll): 300s automatic reconnect window without lag screen when both host and player use MobaZ.
 - Ping Wheel (MobazHelper.dll): 4 directional pings (Danger, On My Way, Back, Missing), 12 languages (`-pwlang`), volume (`-pwvol 0-100`), toggle (`-pw`).
 - Per-player chat mute: `-mute N`, `-unmute N`, `-muteall`, `-unmuteall` mute All and Team chat without muting game audio.
@@ -257,4 +249,5 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Custom announcer combos and kill audio: queued kill-audio cadence (First Blood, Streak, Multikill / Ownage, UT2004-style Multikill Bonus and Beyond Godlike / Skaarj / Ludicrous Kill combos, Shutdown, Denied, and Full HP Delete / `OBLITERATED!` when killed from 100% HP) playing in order without overlap; pregame countdown; end-of-game victory/defeat announcements removed; `-acoff` mutes all optional MobaZ voice extras locally without affecting gameplay.
 - Hero, skillshot and clutch sounds/callouts: Sniper 3D distance-attenuated AWP shot on Assassinate launches (including Rubick Spell Steal) and `Headshot` on Assassinate kills, Pudge `Get over here!` on max-range level 4 Meat Hook catches, Mirana and Clockwerk `Nice catch!` on long-range Sacred Arrow and Hookshot hits, Buyback audio cue, and clutch save callouts (`NICE TRY!`, `DAMAGE? WHAT DAMAGE?`, `NOT YET!`, `NOPE!`, `RIGHT BACK AT YOU!`) for Shallow Grave, Backtrack, Borrowed Time, Linken's Sphere and Lotus Orb on ultimates.
 - Gore and visual feedback: red pre-mitigation crit numbers, restrained blood/impact effects on heavy crits and kills (80%/90% HP extreme impacts, Dagger/Culling Blade/Aghanim Dismember finishers), and visual/audio cues on permanent Aghanim Upgrader and Moon Shard consumption.
+- Responsiveness and unit feedback: ReactionDelay set to 0.0 (matching Allstars 6.85n/7.03b2) and independent wards display a lifetime mana bar.
 - Commands and UX: fractional `-cam` (such as `-cam 3.5`, also for observers/referees), `-es`/`-ds` auto-selection of summons/wards/illusions, ESC or `-fc` clear text, `!ping`/`!pingall`, `-recreate` anywhere on the map (60s wait), observer minimap color cycling, borderless window support, and full HD mipmaps on loading screen and icons.
