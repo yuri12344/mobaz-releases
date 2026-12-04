@@ -2,8 +2,8 @@
 
 Map release for Warcraft III: The Frozen Throne 1.26a.
 
-- Download: [dota683d_mobaz_v1_8_5.w3x](https://github.com/yuri12344/mobaz-releases/releases/download/mobaz-v1.8.5/dota683d_mobaz_v1_8_5.w3x) (8,197,342 bytes)
-- SHA-256: `7e4d65dee354dd5012938d8fd5df4e63fea3b531ad99d52eb736fa4068516a53`
+- Download: [dota683d_mobaz_v1_8_5.w3x](https://github.com/yuri12344/mobaz-releases/releases/download/mobaz-v1.8.5/dota683d_mobaz_v1_8_5.w3x) (8,197,885 bytes)
+- SHA-256: `ffe9196eb2403347154c6c410edafa136110f12c18b0f3a58a4c77861ce0b3d3`
 - Previous releases: [Releases](https://github.com/yuri12344/mobaz-releases/releases)
 
 ## 6.83d bug fixes
@@ -44,7 +44,7 @@ Map release for Warcraft III: The Frozen Throne 1.26a.
 - Skywrath Mage: fixed removing and reapplying Ancient Seal across Time Lapse, Manta Style and dispels.
 - Slardar: one Bash no longer deals repeated damage at high attack speed.
 - Slark: preserves Move and Attack orders across Shadow Dance and properly protects against Rocket Barrage and Zeus's reveal.
-- Spectre and Centaur: Spectral Dagger and Stampede properly allow crossing cliffs.
+- Spectre: Spectral Dagger properly allows crossing cliffs (matching Centaur Stampede); Haunt clones no longer reset attack windup every 0.5s, recover non-stealthed targets within 1200 range in fog or behind trees without revealing invisible units, and clean up their triggers on expiry.
 - Spectre and Nyx Assassin: Dispersion and Spiked Carapace reduce incoming hits before application and protect against lethal hits.
 - Spirit Breaker: Charge of Darkness blocked by Linken's Sphere properly starts its 12s cooldown.
 - Storm Spirit: Ball Lightning cast on himself or at very short range no longer overshoots the target.
